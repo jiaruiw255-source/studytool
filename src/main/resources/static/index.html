@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Study Companion | University of Toronto</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Study Companion home">
+        <span class="brand-mark">S</span>
+        <span><strong>Study Companion</strong><small>UNIVERSITY OF TORONTO</small></span>
+      </a>
+      <div class="sidebar-label">YOUR LIBRARY</div>
+      <nav id="course-list" class="course-list" aria-label="Your courses"></nav>
+      <button id="new-course-button" class="new-course-button" type="button"><span>＋</span> New course</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">◈</span><span><strong>Your materials stay yours</strong><small>Course spaces are private to your account.</small></span></div>
+        <div class="profile"><div class="avatar">U</div><div><strong id="profile-name">Loading account…</strong><small id="profile-label">U of T learner</small></div><span class="profile-menu">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>My courses</span><span class="crumb-separator">/</span><strong id="breadcrumb-course">Welcome</strong></div>
+        <div class="topbar-actions"><span class="secure-badge"><span></span> Private workspace</span><a id="sign-in-link" class="help-link hidden" href="/oauth2/authorization/utoronto">Sign in with U of T</a><a class="help-link" href="#how-it-works">How it works</a></div>
+      </header>
+      <div id="demo-banner" class="demo-banner hidden">Local demo mode is on. U of T single sign-on must be configured before deployment.</div>
+      <div id="file-open-banner" class="launch-banner hidden"><strong>This page was opened as a file.</strong><span>The course app needs its Java server. Close this tab, double-click <code>START_LOCAL.bat</code> in the project folder, then open <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>.</span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section id="welcome-view" class="welcome-view">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL COURSE COMPANION</div>
+          <h1>Make your course<br><span>materials work for you.</span></h1>
+          <p>Bring lectures, readings, and notes together. Get grounded answers and focused study tools, all in one private space.</p>
+          <button class="primary-button" id="welcome-create-button" type="button">＋ &nbsp; Create your first course</button>
+          <div class="trust-row"><span>✳</span> Answers grounded in your materials <span class="trust-dot">·</span> Built for U of T</div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-card art-card-note"><div class="mini-icon violet">▤</div><div class="mini-lines"><i></i><i></i><i></i></div><span>Lecture notes</span></div>
+          <div class="art-card art-card-play"><div class="play-icon">▶</div><span>Lecture 04</span><small>VIDEO</small></div>
+          <div class="art-card art-card-ai"><div class="ai-stars">✦</div><strong>Your ideas, connected.</strong><small>AI STUDY TOOLS</small></div>
+          <div class="art-core"><span>U</span><i>✦</i></div>
+          <div class="art-pill pill-one">PDF <span>↗</span></div><div class="art-pill pill-two">PPT <span>↗</span></div>
+        </div>
+        <div class="welcome-features" id="how-it-works">
+          <div><span class="feature-icon feature-purple">▤</span><strong>Bring it together</strong><p>Upload slides, readings, and recordings to a course space.</p></div>
+          <div><span class="feature-icon feature-blue">⌕</span><strong>Ask with confidence</strong><p>Get answers linked back to the source material.</p></div>
+          <div><span class="feature-icon feature-green">✦</span><strong>Study your way</strong><p>Make summaries, flashcards, and practice quizzes.</p></div>
+        </div>
+      </section>
+
+      <section id="course-view" class="course-view hidden">
+        <div class="course-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> COURSE WORKSPACE</div><h1 id="course-title">Course title</h1><p id="course-subtitle">Your materials and study tools in one place.</p></div>
+          <button id="delete-course-button" class="icon-button danger-button" type="button" title="Delete course" aria-label="Delete course">⌫</button>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="left-column">
+            <div class="panel upload-panel">
+              <div class="panel-heading"><div><span class="section-kicker">01 / MATERIALS</span><h2>Course materials</h2></div><span class="count-pill" id="material-count">0 files</span></div>
+              <label class="drop-zone" id="drop-zone" for="file-input">
+                <span class="upload-icon">↑</span><strong>Drop files here, or <span>browse</span></strong>
+                <small>PDF, PPT/PPTX, DOCX, TXT, Markdown, audio or video · up to 100 MB</small>
+                <input id="file-input" type="file" multiple accept=".pdf,.ppt,.pptx,.docx,.txt,.md,.mp3,.wav,.m4a,.aac,.flac,.ogg,.oga,.mp4,.mov,.webm,.mpeg,.m4v,.mkv,.avi,.mpga">
+              </label>
+              <div id="material-list" class="material-list"><div class="empty-inline">Upload your first course material to get started.</div></div>
+            </div>
+            <div class="panel study-panel">
+              <div class="panel-heading"><div><span class="section-kicker">02 / STUDY TOOLS</span><h2>Build a study set</h2></div><span class="sparkle">✦</span></div>
+              <p class="panel-description">Turn your uploaded materials into useful ways to review.</p>
+              <div class="study-actions">
+                <button class="study-action" data-artifact="summary"><span class="tool-icon purple">▤</span><span><strong>Course summary</strong><small>Review the big ideas</small></span><b>↗</b></button>
+                <button class="study-action" data-artifact="study-guide"><span class="tool-icon blue">☷</span><span><strong>Study guide</strong><small>Organize key concepts</small></span><b>↗</b></button>
+                <button class="study-action" data-artifact="flashcards"><span class="tool-icon orange">▣</span><span><strong>Flashcards</strong><small>Practice active recall</small></span><b>↗</b></button>
+                <button class="study-action" data-artifact="quiz"><span class="tool-icon green">✓</span><span><strong>Practice quiz</strong><small>Check your understanding</small></span><b>↗</b></button>
+              </div>
+              <div id="artifact-list" class="artifact-list"></div>
+            </div>
+          </section>
+
+          <section class="panel chat-panel">
+            <div class="panel-heading chat-heading"><div><span class="section-kicker">03 / COURSE Q&amp;A</span><h2>Ask your materials</h2></div><span class="online-indicator"><i></i> READY</span></div>
+            <p class="panel-description">Answers use your uploaded course materials and show where they came from.</p>
+            <div id="chat-messages" class="chat-messages">
+              <div class="assistant-message"><div class="assistant-avatar">✦</div><div class="message-content"><strong>Study Companion</strong><p>Hi! Ask me anything about the materials in this course. I’ll point you to the relevant pages or slides.</p><div class="prompt-chips"><button type="button">What are the key concepts?</button><button type="button">Help me review this week</button></div></div></div>
+            </div>
+            <form id="question-form" class="question-form"><textarea id="question-input" rows="1" maxlength="2000" placeholder="Ask a question about your course…" aria-label="Ask a question"></textarea><button type="submit" aria-label="Send question">↑</button></form>
+            <div class="chat-footnote"><span>✧</span> Responses are based on your course materials.</div>
+          </section>
+        </div>
+      </section>
+      <footer class="footer"><span>Study Companion</span><span>Made for learning at U of T</span><span>English · Private by design</span></footer>
+    </main>
+  </div>
+
+  <dialog id="course-dialog" class="course-dialog">
+    <form id="course-form" method="dialog">
+      <button class="dialog-close" type="button" aria-label="Close">×</button>
+      <div class="eyebrow"><span class="eyebrow-line"></span> <span id="course-dialog-kicker">START A NEW SPACE</span></div>
+      <h2 id="course-dialog-title">Create a course</h2><p id="course-dialog-description">Keep the materials and study tools for one course together.</p>
+      <label for="course-name">Course name</label><input id="course-name" name="title" maxlength="180" placeholder="e.g. Introduction to Psychology" required>
+      <label for="course-code">Course code <span>(optional)</span></label><input id="course-code" name="courseCode" maxlength="40" placeholder="e.g. PSY100H1">
+      <label for="course-description">Short description <span>(optional)</span></label><textarea id="course-description" name="description" maxlength="1200" rows="3" placeholder="What are you studying in this course?"></textarea>
+      <button class="primary-button dialog-submit" type="submit"><span id="course-submit-label">Create course space</span><span>→</span></button>
+    </form>
+  </dialog>
+  <dialog id="study-dialog" class="study-dialog" aria-labelledby="study-dialog-title">
+    <div class="study-dialog-header"><div><span class="section-kicker" id="study-dialog-kicker">STUDY MODE</span><h2 id="study-dialog-title">Study set</h2></div><button type="button" class="dialog-close" id="study-dialog-close" aria-label="Close study set">×</button></div>
+    <div id="study-progress" class="study-progress"></div>
+    <div id="study-prompt" class="study-prompt"></div>
+    <textarea id="quiz-response" class="quiz-response hidden" rows="3" placeholder="Write your answer before checking the key" aria-label="Your answer"></textarea>
+    <div id="study-answer" class="study-answer hidden"></div>
+    <div class="study-controls"><button type="button" class="secondary-button hidden" id="study-previous">← Previous</button><button type="button" class="secondary-button" id="study-reveal">Reveal answer</button><button type="button" class="primary-button" id="study-next">Next →</button></div>
+  </dialog>
+  <div id="course-context-menu" class="course-context-menu hidden" role="menu" aria-label="Course actions">
+    <button type="button" role="menuitem" data-course-action="rename">Rename course</button>
+    <button type="button" role="menuitem" data-course-action="delete">Delete course</button>
+  </div>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>
